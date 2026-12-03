@@ -103,7 +103,14 @@ body{background:#efe5d6;display:grid;place-items:center;font-family:var(--texto)
 .detalhes{display:grid;gap:calc(var(--u)*2.2);text-align:center}
 .detalhes div{background:rgba(255,250,240,.75);border:1px solid rgba(201,154,67,.55);border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*2.4)}
 .detalhes small{display:block;font-family:var(--titulo);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:calc(var(--u)*2.9);color:var(--suave)}
-.detalhes span{display:block;font-size:calc(var(--u)*4.5);color:var(--marrom)}
+.detalhes span{display:block;font-size:calc(var(--u)*4.5);line-height:1.3;color:var(--marrom)}
+.detalhes .mapa{display:inline-block;margin-top:calc(var(--u)*1.4);font-style:italic;font-size:calc(var(--u)*3.9);color:var(--ouro-c);text-decoration:underline;text-underline-offset:3px}
+.quando{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);padding:calc(var(--u)*2.2) 0;
+  border-top:1px solid rgba(201,154,67,.55);border-bottom:1px solid rgba(201,154,67,.55)}
+.quando .q1{font-family:var(--titulo);font-weight:700;font-size:calc(var(--u)*6);line-height:1.1;color:var(--marrom);font-variant-numeric:lining-nums}
+.quando .q2{font-family:var(--titulo);font-weight:700;letter-spacing:.06em;font-size:calc(var(--u)*4.2);color:var(--suave);font-variant-numeric:lining-nums}
+#c-convite .conteudo{gap:calc(var(--u)*3)}
+.quando .q3{font-family:var(--titulo);font-style:italic;font-weight:600;font-size:calc(var(--u)*4.6);color:var(--marrom2)}
 
 /* ---------- caixa aberta ---------- */
 #c-caixa{background:linear-gradient(160deg,#f3ece1,#e7dccb);box-shadow:inset 0 0 0 calc(var(--u)*1.6) #f9f4ec,inset 0 0 calc(var(--u)*6) rgba(110,80,40,.35)}
@@ -235,6 +242,7 @@ body{background:#efe5d6;display:grid;place-items:center;font-family:var(--texto)
       <div class="traco"></div>
       <p class="txt">Com muita alegria em nossos corações, convidamos vocês para serem Padrinhos de Batismo do nosso filho <b>Henry</b>.</p>
       <div class="placa"><span class="rot">Madrinha e Padrinho de Batismo</span><span class="nomes">Luiza e Glauco</span></div>
+      <div class="quando"><span class="q1">6 de fevereiro de 2027</span><span class="q2">Sábado, às 11h</span><span class="q3">Saint Anthony’s Parish, Everett</span></div>
       <div class="botoes">
         <button class="btn ouro" type="button" data-ir="aceite" data-festa>Sim, aceitamos com carinho!</button>
         <button class="btn linha" type="button" data-ir="nao">Infelizmente, não poderemos aceitar</button>
@@ -277,7 +285,7 @@ body{background:#efe5d6;display:grid;place-items:center;font-family:var(--texto)
       <div class="traco"></div>
       <p class="caps">O que é ser padrinho e madrinha</p>
       <ol class="itens"><li><span class="num">1</span><div><b>Rezar por mim</b><span class="d">Levem meu nome nas orações de vocês, hoje e sempre.</span></div></li><li><span class="num">2</span><div><b>Ser exemplo de fé</b><span class="d">Vou aprender com vocês o amor a Deus e ao próximo.</span></div></li><li><span class="num">3</span><div><b>Caminhar comigo</b><span class="d">Fiquem por perto nos momentos importantes da minha vida cristã.</span></div></li><li><span class="num">4</span><div><b>Estar ao meu lado no grande dia</b><span class="d">No batizado, vocês vão professar a fé junto com a mamãe e o papai e segurar a vela acesa por mim.</span></div></li></ol>
-      
+      <p class="caps">Detalhes do dia</p><div class="detalhes"><div><small>Data</small><span>Sábado, 6 de fevereiro de 2027</span></div><div><small>Horário</small><span>11h</span></div><div><small>Local</small><span>Saint Anthony’s Parish<br>38 Oakes St., Everett, Massachusetts</span><a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Saint%20Anthony%27s%20Parish%2C%2038%20Oakes%20St%2C%20Everett%2C%20MA%2002149" target="_blank" rel="noopener">Ver no mapa</a></div></div>
       <div class="botoes">
         <a class="btn ouro" href="https://wa.me/?text=Oi%2C%20Let%C3%ADcia%20e%20Leanderson%21%20Aceitamos%20com%20muito%20carinho%20ser%20os%20padrinhos%20de%20batismo%20do%20Henry%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fffaf0" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9z"/><path fill="#fffaf0" d="M16.4 14c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Confirmar aceite</a>
       </div>
