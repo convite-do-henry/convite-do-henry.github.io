@@ -322,72 +322,33 @@ body{background:#efe5d6;display:grid;place-items:center;font-family:var(--texto)
   window.addEventListener('resize', medir);
   window.addEventListener('orientationchange', function () { setTimeout(medir, 200); });
 
-  /* ---------- música: caixinha de música feita no navegador ---------- */
+  /* ---------- música: musica.mp3 (tirada do vídeo que ele mandou), em loop ---------- */
   var Musica = (function () {
-    var ctx, mestre, timer, prox = 0, passo = 0, ligado = true, pronto = false;
-    var BPM = 76, OITAVA = 60 / BPM / 2;
-    var ARP = [
-      [53, 60, 65, 69, 72, 69], [50, 57, 62, 65, 69, 65], [46, 53, 58, 62, 65, 62], [48, 55, 60, 64, 67, 64],
-      [53, 60, 65, 69, 72, 69], [50, 57, 62, 65, 69, 65], [43, 50, 55, 58, 62, 58], [48, 55, 58, 64, 67, 64]
-    ];
-    var MEL = [
-      [[0, 81], [4, 79]], [[0, 77], [4, 81]], [[0, 86], [4, 84]], [[0, 82], [2, 81], [4, 79]],
-      [[0, 81], [4, 84]], [[0, 86], [4, 81]], [[0, 82], [2, 81], [4, 79]], [[0, 76], [4, 79]]
-    ];
-    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-    function nota(m, t, vol, dur) {
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-      g.connect(mestre);
-      [[1, 1], [2, 0.16], [4.01, 0.05]].forEach(function (p) {
-        var o = ctx.createOscillator(), og = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = hz(m) * p[0]; og.gain.value = p[1];
-        o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05);
-      });
-    }
-    function agenda() {
-      while (prox < ctx.currentTime + 0.3) {
-        var c = Math.floor(passo / 6) % 8, i = passo % 6;
-        nota(ARP[c][i], prox, i === 0 ? 0.42 : 0.24, i === 0 ? 2.4 : 1.5);
-        MEL[c].forEach(function (n) { if (n[0] === i) nota(n[1], prox, 0.34, 2.6); });
-        prox += OITAVA; passo++;
-      }
+    var a = new Audio('musica.mp3'), ligado = true, pronto = false;
+    a.loop = true; a.preload = 'auto';
+    function tocar() {
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { pronto = false; });
     }
     function iniciar() {
       if (pronto) return;
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
       pronto = true;
-      try { ctx = new AC(); } catch (err) { return; }
-      mestre = ctx.createGain(); mestre.gain.value = 0.16;
-      var seco = ctx.createGain(); seco.gain.value = 0.8;
-      var molhado = ctx.createGain(); molhado.gain.value = 0.45;
-      var rev = ctx.createConvolver(), len = ctx.sampleRate * 2.6, buf = ctx.createBuffer(2, len, ctx.sampleRate);
-      for (var ch = 0; ch < 2; ch++) { var d = buf.getChannelData(ch); for (var k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3); }
-      rev.buffer = buf;
-      mestre.connect(seco); seco.connect(ctx.destination);
-      mestre.connect(rev); rev.connect(molhado); molhado.connect(ctx.destination);
-      prox = ctx.currentTime + 0.15;
-      timer = setInterval(agenda, 80);
-      if (!ligado) ctx.suspend();
+      if (ligado) tocar();
     }
     return {
       iniciar: iniciar,
       alternar: function () {
         ligado = !ligado;
-        if (!pronto) { if (ligado) iniciar(); }
-        else if (ctx) { if (ligado) ctx.resume(); else ctx.suspend(); }
+        if (ligado) { pronto = true; tocar(); } else a.pause();
         return ligado;
       },
-      pausar: function (p) { if (!ctx) return; if (p) ctx.suspend(); else if (ligado) ctx.resume(); }
+      pausar: function (p) { if (!pronto) return; if (p) a.pause(); else if (ligado) tocar(); }
     };
   })();
   var som = document.getElementById('som');
   som.addEventListener('click', function (e) { e.stopPropagation(); som.classList.toggle('mudo', !Musica.alternar()); });
-  document.addEventListener('pointerdown', function () { Musica.iniciar(); }, { once: true });
-  document.addEventListener('keydown', function () { Musica.iniciar(); }, { once: true });
+  document.addEventListener('pointerdown', function () { Musica.iniciar(); });
+  document.addEventListener('keydown', function () { Musica.iniciar(); });
   document.addEventListener('visibilitychange', function () { Musica.pausar(document.hidden); });
 
   /* ---------- efeitos ---------- */
